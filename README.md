@@ -1,61 +1,87 @@
 <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=26&pause=1000&color=5B4BE0&center=true&vCenter=true&width=560&lines=Backend-разработчик;Go+%C2%B7+PostgreSQL+%C2%B7+Vue+%C2%B7+Kotlin;Modular+monolith+%C2%B7+Ports+%26+Adapters" alt="Typing SVG" />
+![comoffmans — E3 / Middle Backend Engineer, Avito, Самара](assets/cover.svg)
+
+**E3 / Middle Backend Engineer @ Авито**<br />
+Самара · Go · Backend systems
+
+[Проект «Мастерская»](https://github.com/ComoffmansCorp/consumer-maintenance-system) · [Android-приложение](https://github.com/ComoffmansCorp/android-customer) · [Написать мне](mailto:comoffmans@gmail.com)
 
 </div>
 
-<br/>
+## Обо мне
 
-<div align="center">
+Привет, я **comoffmans**. Работаю **E3 / Middle backend engineer в Авито**, живу в **Самаре**.
 
-![Domains](https://img.shields.io/badge/Domains-7-5B4BE0?style=for-the-badge)
-![Tables](https://img.shields.io/badge/DB_tables-13-5B4BE0?style=for-the-badge)
-![Endpoints](https://img.shields.io/badge/REST_endpoints-37-5B4BE0?style=for-the-badge)
-![Platforms](https://img.shields.io/badge/Platforms-3-5B4BE0?style=for-the-badge)
+Здесь — мои личные проекты и инженерные эксперименты. Основной фокус — backend на Go, работа с данными и архитектура сервисов. В дипломном проекте иду дальше API: делаю веб-интерфейс и Android-клиент, чтобы собрать полный пользовательский сценарий.
 
-</div>
+<p>
+  <img src="https://img.shields.io/badge/ROLE-Backend_Engineer-C1F76B?style=flat-square&amp;labelColor=172019" alt="Backend Engineer" />
+  <img src="https://img.shields.io/badge/LEVEL-E3_%2F_Middle-C1F76B?style=flat-square&amp;labelColor=172019" alt="E3 / Middle" />
+  <img src="https://img.shields.io/badge/BASED_IN-Samara-C1F76B?style=flat-square&amp;labelColor=172019" alt="Самара" />
+</p>
 
-## [Маркетплейс бытовых услуг](https://github.com/ComoffmansCorp/consumer-maintenance-system)
+## Сейчас в фокусе
 
-Платформа в духе Профи.ру: клиент публикует заявку, свободные мастера
-откликаются с ценой, клиент сам выбирает исполнителя.
+### Мастерская — маркетплейс бытовых услуг
+
+Мой личный дипломный проект с полным сценарием: **заявка → предложение мастера → выбор исполнителя → чат → выполненная работа → отзыв**.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Backend** — Go, модульный монолит по паттерну **ports & adapters**:
-7 независимых доменов (`auth`, `catalog`, `master`, `request`, `review`,
-`payment`, `chat`), связанных через интерфейсы, а не прямые импорты.
+### Backend & Web
 
-- PostgreSQL, 13 таблиц, атомарные транзакции при конкурентных откликах
-  на одну заявку
-- Эскроу-расчёты и рейтинги мастеров — через событийную модель
-  (in-process pub/sub), а не прямые вызовы между доменами
-- Специализация мастера проверяется на сервере, а не только в интерфейсе
+<a href="https://github.com/ComoffmansCorp/consumer-maintenance-system"><img src="assets/master-workspace.png" alt="Кабинет мастера в веб-приложении" width="520" /></a>
+
+**Go · PostgreSQL · Vue 3 · TypeScript**
+
+Модульный монолит с семью доменами, связями через интерфейсы, REST API и WebSocket-чатом. На сайте — кабинеты заказчика и мастера, каталог и администрирование.
+
+[Открыть репозиторий →](https://github.com/ComoffmansCorp/consumer-maintenance-system)
 
 </td>
 <td width="50%" valign="top">
 
-**Frontend & mobile** — три клиента на одном API:
+### Android
 
-- Vue 3 + TypeScript — публичный сайт и встроенная админ-панель
-- Kotlin/Android — мобильный клиент мастера,
-  [android-customer](https://github.com/ComoffmansCorp/android-customer)
-- JWT (access + refresh), REST, Docker Compose — весь стек одной командой
+<p align="center"><a href="https://github.com/ComoffmansCorp/android-customer"><img src="assets/android-orders.png" alt="Android-приложение мастера" width="175" /></a></p>
+
+**Kotlin · Material · Retrofit · Coroutines**
+
+Приложение мастера: поиск заказов по специализации, отклики с ценой, переписка и завершение работы. Общие с сайтом аккаунты и данные, светлая и тёмная темы.
+
+[Открыть репозиторий →](https://github.com/ComoffmansCorp/android-customer)
 
 </td>
 </tr>
 </table>
 
+## Что мне интересно в разработке
+
+- **Архитектура с понятными границами:** домены, ports & adapters, явные зависимости.
+- **Данные и бизнес-правила:** SQL, транзакции, миграции, серверная проверка прав.
+- **Эксплуатация:** Docker Compose, метрики, централизованные логи и нагрузочные сценарии.
+- **Целый продукт:** интерфейс, демо-данные, документация и воспроизводимый запуск.
+
+## Мой инструментарий
+
+| Backend | Клиенты | Инфраструктура |
+| :--- | :--- | :--- |
+| Go · chi · REST · WebSocket | Vue 3 · TypeScript · Pinia | Docker · nginx · GitHub Actions |
+| PostgreSQL · pgx · sqlc | Kotlin · Android · Retrofit | Prometheus · Grafana |
+| Redis · JWT · миграции | Tailwind CSS · Material | MinIO · ClickHouse · Vector |
+
+Технологии из текущих репозиториев; подробнее о решениях, запуске и ограничениях — в README каждого проекта.
+
+---
+
 <div align="center">
-<img src="https://skillicons.dev/icons?i=go,postgres,vue,ts,kotlin,docker" height="42"/>
-</div>
 
-<br/>
+**Есть идея или вопрос по проекту?**<br />
+[comoffmans@gmail.com](mailto:comoffmans@gmail.com)
 
-<div align="center">
-
-[![Email](https://img.shields.io/badge/comoffmans%40gmail.com-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:comoffmans@gmail.com)
+<sub>comoffmans · Backend engineer · Samara</sub>
 
 </div>
