@@ -2,7 +2,7 @@
 
 ![comoffmans — E3 / Middle Backend Engineer, Avito, Самара](assets/cover.svg)
 
-**E3 / Middle Backend Engineer @ Авито**<br />
+**Backend Engineer @ Авито**<br />
 Самара · Go · Backend systems
 
 [Проект «Мастерская»](https://github.com/ComoffmansCorp/consumer-maintenance-system) · [Android-приложение](https://github.com/ComoffmansCorp/android-customer) · [Написать мне](mailto:comoffmans@gmail.com)
@@ -11,13 +11,12 @@
 
 ## Обо мне
 
-Привет, я **comoffmans**. Работаю **E3 / Middle backend engineer в Авито**, живу в **Самаре**.
+Привет, я **comoffmans**. **Работаю Backend engineer в Авито**, живу в **Самаре**.
 
 Здесь — мои личные проекты и инженерные эксперименты. Основной фокус — backend на Go, работа с данными и архитектура сервисов. В дипломном проекте иду дальше API: делаю веб-интерфейс и Android-клиент, чтобы собрать полный пользовательский сценарий.
 
 <p>
   <img src="https://img.shields.io/badge/ROLE-Backend_Engineer-C1F76B?style=flat-square&amp;labelColor=172019" alt="Backend Engineer" />
-  <img src="https://img.shields.io/badge/LEVEL-E3_%2F_Middle-C1F76B?style=flat-square&amp;labelColor=172019" alt="E3 / Middle" />
   <img src="https://img.shields.io/badge/BASED_IN-Samara-C1F76B?style=flat-square&amp;labelColor=172019" alt="Самара" />
 </p>
 
