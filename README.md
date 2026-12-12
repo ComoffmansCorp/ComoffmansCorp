@@ -1,31 +1,40 @@
-![comoffmans · Backend Engineer · Самара, UTC+4](assets/intro.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
+    <img width="100%" src="assets/hero.webp" alt="comoffmans · Backend Engineer · Самара, UTC+4">
+  </picture>
+</p>
 
-**Привет, я comoffmans.** Живу в Самаре, работаю **E3 / Middle Backend Engineer в Авито**.
+<p align="center">
+  <strong>E3 / Middle Backend Engineer в Авито</strong>
+  <br>
+  <a href="mailto:comoffmans@gmail.com">comoffmans@gmail.com</a>
+</p>
 
-Пишу на Go. В свободное время делаю маркетплейс бытовых услуг и игру про автоматизацию фабрики. В обоих проектах мне особенно интересно, что происходит, когда два события совпадают по времени.
+<p align="center">
+  <img width="100%" src="assets/stack.svg" alt="Go, PostgreSQL, Redis, Docker, Prometheus, Grafana, TypeScript, Vue, Kotlin, Android">
+</p>
 
-[Почта](mailto:comoffmans@gmail.com) &nbsp;·&nbsp; [Репозитории](https://github.com/ComoffmansCorp?tab=repositories) &nbsp;·&nbsp; [Играть ↗](https://comoffmanscorp.github.io/orebound/)
+<p align="center">
+  <a href="https://github.com/ComoffmansCorp/consumer-maintenance-system">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/work-still.webp">
+      <img width="100%" src="assets/work.webp" alt="Мастерская · Маркетплейс бытовых услуг · Сайт и Android-приложение мастера">
+    </picture>
+  </a>
+  <br>
+  <a href="https://github.com/ComoffmansCorp/consumer-maintenance-system">Сайт и Go API</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ComoffmansCorp/android-customer">Android</a>
+</p>
 
-## Личные проекты
-
-[![Мастерская · Маркетплейс бытовых услуг · Go, PostgreSQL, Vue и Kotlin](assets/workshop.png)](https://github.com/ComoffmansCorp/consumer-maintenance-system)
-
-**[Мастерская](https://github.com/ComoffmansCorp/consumer-maintenance-system)** — мой дипломный проект. Заказчик публикует задачу на сайте, мастер отвечает с телефона. Они договариваются о цене, общаются в чате и видят один и тот же заказ.
-
-Если заказчик одновременно выберет разных мастеров в двух вкладках, пройдёт только один запрос. Для этого я [проверяю статус заявки прямо в UPDATE](https://github.com/ComoffmansCorp/consumer-maintenance-system/blob/main/sql/request/requests.sql) и сохраняю выбор мастера и историю заказа в одной транзакции.
-
-[Go API](https://github.com/ComoffmansCorp/consumer-maintenance-system/blob/main/internal/request/service.go) &nbsp;·&nbsp; [WebSocket-чат](https://github.com/ComoffmansCorp/consumer-maintenance-system/blob/main/internal/chat/hub.go) &nbsp;·&nbsp; [Android](https://github.com/ComoffmansCorp/android-customer)
-
-[![OREBOUND · Трёхмерная игра об автоматизации фабрики · JavaScript, Three.js и WebGL 2](assets/orebound.png)](https://comoffmanscorp.github.io/orebound/)
-
-**[OREBOUND](https://github.com/ComoffmansCorp/orebound)** — моя браузерная игра. Начинаешь с добычи руды на далёком спутнике, соединяешь станки конвейерами и постепенно строишь завод, который может собрать ракету.
-
-Если две детали одновременно подъезжают к слиянию конвейеров, игра пропускает их по очереди. После каждой передачи приоритет меняется, поэтому одна линия не блокирует другую. Эту логику можно проверить без запуска 3D-сцены.
-
-[Играть ↗](https://comoffmanscorp.github.io/orebound/) &nbsp;·&nbsp; [Симуляция](https://github.com/ComoffmansCorp/orebound/blob/main/js/sim.js) &nbsp;·&nbsp; [Графика](https://github.com/ComoffmansCorp/orebound/blob/main/js/view.js)
-
----
-
-**Мой стек** &nbsp; `Go` `PostgreSQL` `Redis` `Docker` `Prometheus` `Grafana`
-
-Есть вопрос по коду или идея для проекта? [comoffmans@gmail.com](mailto:comoffmans@gmail.com)
+<p align="center">
+  <a href="https://comoffmanscorp.github.io/orebound/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/factory-still.webp">
+      <img width="100%" src="assets/factory.webp" alt="OREBOUND · 3D-игра об автоматизации фабрики · Играть в браузере">
+    </picture>
+  </a>
+  <br>
+  <a href="https://comoffmanscorp.github.io/orebound/">Играть в браузере</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ComoffmansCorp/orebound">Исходный код</a>
+</p>
