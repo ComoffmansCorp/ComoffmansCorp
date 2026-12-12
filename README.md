@@ -1,86 +1,31 @@
-<div align="center">
+![comoffmans · Backend Engineer · Самара, UTC+4](assets/intro.png)
 
-![comoffmans — E3 / Middle Backend Engineer, Avito, Самара](assets/cover.svg)
+**Привет, я comoffmans.** Живу в Самаре, работаю **E3 / Middle Backend Engineer в Авито**.
 
-**Backend Engineer @ Авито**<br />
-Самара · Go · Backend systems
+Пишу на Go. В свободное время делаю маркетплейс бытовых услуг и игру про автоматизацию фабрики. В обоих проектах мне особенно интересно, что происходит, когда два события совпадают по времени.
 
-[Проект «Мастерская»](https://github.com/ComoffmansCorp/consumer-maintenance-system) · [Android-приложение](https://github.com/ComoffmansCorp/android-customer) · [Написать мне](mailto:comoffmans@gmail.com)
+[Почта](mailto:comoffmans@gmail.com) &nbsp;·&nbsp; [Репозитории](https://github.com/ComoffmansCorp?tab=repositories) &nbsp;·&nbsp; [Играть ↗](https://comoffmanscorp.github.io/orebound/)
 
-</div>
+## Личные проекты
 
-## Обо мне
+[![Мастерская · Маркетплейс бытовых услуг · Go, PostgreSQL, Vue и Kotlin](assets/workshop.png)](https://github.com/ComoffmansCorp/consumer-maintenance-system)
 
-Привет, я **comoffmans**. **Работаю Backend engineer в Авито**, живу в **Самаре**.
+**[Мастерская](https://github.com/ComoffmansCorp/consumer-maintenance-system)** — мой дипломный проект. Заказчик публикует задачу на сайте, мастер отвечает с телефона. Они договариваются о цене, общаются в чате и видят один и тот же заказ.
 
-Здесь — мои личные проекты и инженерные эксперименты. Основной фокус — backend на Go, работа с данными и архитектура сервисов. В дипломном проекте иду дальше API: делаю веб-интерфейс и Android-клиент, чтобы собрать полный пользовательский сценарий.
+Если заказчик одновременно выберет разных мастеров в двух вкладках, пройдёт только один запрос. Для этого я [проверяю статус заявки прямо в UPDATE](https://github.com/ComoffmansCorp/consumer-maintenance-system/blob/main/sql/request/requests.sql) и сохраняю выбор мастера и историю заказа в одной транзакции.
 
-<p>
-  <img src="https://img.shields.io/badge/ROLE-Backend_Engineer-C1F76B?style=flat-square&amp;labelColor=172019" alt="Backend Engineer" />
-  <img src="https://img.shields.io/badge/BASED_IN-Samara-C1F76B?style=flat-square&amp;labelColor=172019" alt="Самара" />
-</p>
+[Go API](https://github.com/ComoffmansCorp/consumer-maintenance-system/blob/main/internal/request/service.go) &nbsp;·&nbsp; [WebSocket-чат](https://github.com/ComoffmansCorp/consumer-maintenance-system/blob/main/internal/chat/hub.go) &nbsp;·&nbsp; [Android](https://github.com/ComoffmansCorp/android-customer)
 
-## Сейчас в фокусе
+[![OREBOUND · Трёхмерная игра об автоматизации фабрики · JavaScript, Three.js и WebGL 2](assets/orebound.png)](https://comoffmanscorp.github.io/orebound/)
 
-### Мастерская — маркетплейс бытовых услуг
+**[OREBOUND](https://github.com/ComoffmansCorp/orebound)** — моя браузерная игра. Начинаешь с добычи руды на далёком спутнике, соединяешь станки конвейерами и постепенно строишь завод, который может собрать ракету.
 
-Мой личный дипломный проект с полным сценарием: **заявка → предложение мастера → выбор исполнителя → чат → выполненная работа → отзыв**.
+Если две детали одновременно подъезжают к слиянию конвейеров, игра пропускает их по очереди. После каждой передачи приоритет меняется, поэтому одна линия не блокирует другую. Эту логику можно проверить без запуска 3D-сцены.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### Backend & Web
-
-<a href="https://github.com/ComoffmansCorp/consumer-maintenance-system"><img src="assets/master-workspace.png" alt="Кабинет мастера в веб-приложении" width="520" /></a>
-
-**Go · PostgreSQL · Vue 3 · TypeScript**
-
-Модульный монолит с семью доменами, связями через интерфейсы, REST API и WebSocket-чатом. На сайте — кабинеты заказчика и мастера, каталог и администрирование.
-
-[Открыть репозиторий →](https://github.com/ComoffmansCorp/consumer-maintenance-system)
-
-</td>
-<td width="50%" valign="top">
-
-### Android
-
-<p align="center"><a href="https://github.com/ComoffmansCorp/android-customer"><img src="assets/android-orders.png" alt="Android-приложение мастера" width="175" /></a></p>
-
-**Kotlin · Material · Retrofit · Coroutines**
-
-Приложение мастера: поиск заказов по специализации, отклики с ценой, переписка и завершение работы. Общие с сайтом аккаунты и данные, светлая и тёмная темы.
-
-[Открыть репозиторий →](https://github.com/ComoffmansCorp/android-customer)
-
-</td>
-</tr>
-</table>
-
-## Что мне интересно в разработке
-
-- **Архитектура с понятными границами:** домены, ports & adapters, явные зависимости.
-- **Данные и бизнес-правила:** SQL, транзакции, миграции, серверная проверка прав.
-- **Эксплуатация:** Docker Compose, метрики, централизованные логи и нагрузочные сценарии.
-- **Целый продукт:** интерфейс, демо-данные, документация и воспроизводимый запуск.
-
-## Мой инструментарий
-
-| Backend | Клиенты | Инфраструктура |
-| :--- | :--- | :--- |
-| Go · chi · REST · WebSocket | Vue 3 · TypeScript · Pinia | Docker · nginx · GitHub Actions |
-| PostgreSQL · pgx · sqlc | Kotlin · Android · Retrofit | Prometheus · Grafana |
-| Redis · JWT · миграции | Tailwind CSS · Material | MinIO · ClickHouse · Vector |
-
-Технологии из текущих репозиториев; подробнее о решениях, запуске и ограничениях — в README каждого проекта.
+[Играть ↗](https://comoffmanscorp.github.io/orebound/) &nbsp;·&nbsp; [Симуляция](https://github.com/ComoffmansCorp/orebound/blob/main/js/sim.js) &nbsp;·&nbsp; [Графика](https://github.com/ComoffmansCorp/orebound/blob/main/js/view.js)
 
 ---
 
-<div align="center">
+**Мой стек** &nbsp; `Go` `PostgreSQL` `Redis` `Docker` `Prometheus` `Grafana`
 
-**Есть идея или вопрос по проекту?**<br />
-[comoffmans@gmail.com](mailto:comoffmans@gmail.com)
-
-<sub>comoffmans · Backend engineer · Samara</sub>
-
-</div>
+Есть вопрос по коду или идея для проекта? [comoffmans@gmail.com](mailto:comoffmans@gmail.com)
