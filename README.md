@@ -1,13 +1,16 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
-    <img width="100%" src="assets/hero.webp" alt="comoffmans · Backend Engineer · Самара, UTC+4">
-  </picture>
+  <a href="https://comoffmanscorp.github.io/ComoffmansCorp/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
+      <img width="100%" src="assets/hero.webp" alt="Открыть интерактивное портфолио comoffmans · Backend Engineer · Самара, UTC+4">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
   <strong>E3 / Middle Backend Engineer в Авито</strong>
   <br>
+  <a href="https://comoffmanscorp.github.io/ComoffmansCorp/"><strong>Интерактивное портфолио ↗</strong></a> &nbsp;·&nbsp;
   <a href="mailto:comoffmans@gmail.com">comoffmans@gmail.com</a>
 </p>
 
