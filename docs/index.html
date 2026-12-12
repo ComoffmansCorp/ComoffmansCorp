@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080a10">
+  <title>comoffmans · Backend Engineer</title>
+  <meta name="description" content="Личные проекты comoffmans. Пройти интерактивное демо Мастерской и запустить OREBOUND.">
+  <link rel="icon" href="media/star.svg" type="image/svg+xml">
+  <link rel="preload" href="lib/unbounded.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M3 15V6a3 3 0 0 1 3-3h9"/></symbol>
+    <symbol id="ok" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5 19 19M19 5 5 19"/></symbol>
+    <symbol id="turn" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 2 9M3 3v6h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4M12 3v18m-3-15 3-3 3 3m-6 12 3 3 3-3"/></symbol>
+    <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.97.1-.75.4-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.73 0-1.26.46-2.3 1.2-3.11-.12-.29-.52-1.47.12-3.06 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.79 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.06.74.81 1.19 1.85 1.19 3.11 0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  </svg>
+  <header class="bar container">
+    <a class="brand" href="#top"><img src="media/star.svg" alt="" width="34" height="34"><span>comoffmans</span></a>
+    <span class="place"><i></i>Самара <time id="clock"></time></span>
+    <nav>
+      <a href="#projects">Проекты</a>
+      <a href="https://github.com/ComoffmansCorp" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub<svg class="sm"><use href="#arrow"/></svg></a>
+      <a class="write" href="mailto:comoffmans@gmail.com">Написать<svg class="sm"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero container" aria-label="Профиль">
+      <div class="intro">
+        <p class="role"><span></span>Backend Engineer</p>
+        <h1>comoffmans<span>.</span></h1>
+        <p class="bio">E3 / Middle Backend Engineer в Авито</p>
+        <div class="actions">
+          <a class="pill" href="#projects">Мои проекты<svg><use href="#down"/></svg></a>
+          <button type="button" class="email" aria-label="Скопировать почту comoffmans@gmail.com"><svg><use href="#copy"/></svg><span>comoffmans@gmail.com</span></button>
+        </div>
+      </div>
+      <div class="scene" id="scene">
+        <div class="orb">
+          <div class="orbit"><i></i><i></i></div>
+          <canvas id="knot" tabindex="0" role="img" aria-label="Трёхмерная фигура. Вращайте перетаскиванием или стрелками, пробел меняет форму."></canvas>
+          <img alt="" class="poster" src="media/knot.webp" draggable="false">
+        </div>
+        <div class="controls" aria-label="Вид фигуры" role="group">
+          <button id="shape" title="Сменить форму" aria-label="Сменить форму"><svg><use href="#turn"/></svg><span>Форма</span></button>
+          <span class="line"></span>
+          <button class="color ice" aria-label="Лёд" title="Лёд" aria-pressed="true" data-color="0"></button>
+          <button class="color lava" aria-label="Закат" title="Закат" aria-pressed="false" data-color="1"></button>
+          <button class="color moss" aria-label="Лайм" title="Лайм" aria-pressed="false" data-color="2"></button>
+          <span class="line"></span>
+          <button id="motion" title="Приостановить анимацию" aria-label="Приостановить анимацию"><svg><use href="#pause"/></svg></button>
+          <button id="wide" title="Развернуть сцену" aria-label="Развернуть сцену" aria-pressed="false"><svg><use href="#expand"/></svg></button>
+        </div>
+        <small class="tip"><svg><use href="#drag"/></svg>Потяни, чтобы повернуть</small>
+      </div>
+    </section>
+    <section class="stack container" aria-label="Технологии">
+      <div class="tech"><img src="media/go-wordmark.svg" alt="">Go</div>
+      <div class="tech"><img src="media/postgresql.svg" alt="">PostgreSQL</div>
+      <div class="tech"><img src="media/redis.svg" alt="">Redis</div>
+      <div class="tech"><img src="media/docker.svg" alt="">Docker</div>
+      <div class="tech"><img src="media/prometheus.svg" alt="">Prometheus</div>
+      <div class="tech"><img src="media/grafana.svg" alt="">Grafana</div>
+      <div class="tech"><img src="media/typescript.svg" alt="">TypeScript</div>
+      <div class="tech"><img src="media/vuejs.svg" alt="">Vue</div>
+      <div class="tech"><img src="media/kotlin.svg" alt="">Kotlin</div>
+      <div class="tech"><img src="media/android.svg" alt="">Android</div>
+    </section>
+    <section id="projects" class="container">
+      <h2>Личные проекты<span>.</span></h2>
+      <div class="cards">
+        <article class="card workshop">
+          <button class="visual" data-open="demo" aria-label="Пройти демо заказа Мастерской">
+            <img class="desktop" src="media/screen.webp" alt="">
+            <img class="phone" src="media/android-screen.png" alt="">
+            <span class="launch">Пройти демо<svg><use href="#arrow"/></svg></span>
+          </button>
+          <div class="info"><div><h3>Мастерская</h3><p>Маркетплейс бытовых услуг</p></div>
+          <div class="refs"><a href="https://github.com/ComoffmansCorp/consumer-maintenance-system" target="_blank" rel="noopener" aria-label="Сайт и Go API на GitHub" title="Сайт и Go API"><svg><use href="#git"/></svg></a><a href="https://github.com/ComoffmansCorp/android-customer" target="_blank" rel="noopener" title="Android на GitHub" aria-label="Android на GitHub"><img alt="" src="media/android.svg"></a></div></div>
+        </article>
+        <article class="card factory">
+          <button class="visual" data-open="play" aria-label="Играть в OREBOUND">
+            <img src="media/factory.webp" alt="" class="gamepic">
+            <span class="launch"><svg><use href="#play"/></svg>Играть</span>
+          </button>
+          <div class="info"><div><h3>OREBOUND</h3><p>3D-игра об автоматизации фабрики</p></div><div class="refs"><a href="https://github.com/ComoffmansCorp/orebound" target="_blank" rel="noopener" title="Исходный код" aria-label="OREBOUND на GitHub"><svg><use href="#git"/></svg></a><a href="https://comoffmanscorp.github.io/orebound/" target="_blank" rel="noopener" aria-label="Открыть полную версию OREBOUND в новой вкладке" title="Полная версия с сохранениями"><svg><use href="#arrow"/></svg></a></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="container"><a href="mailto:comoffmans@gmail.com">comoffmans@gmail.com<svg class="sm"><use href="#arrow"/></svg></a><a href="#top">Наверх ↑</a></footer>
+  <dialog aria-labelledby="modalName">
+    <div class="topline"><button class="exit"><svg><use href="#close"/></svg>Выйти</button><b id="modalName"></b><span id="note"></span><a id="origin" rel="noopener" target="_blank">Открыть отдельно<svg class="sm"><use href="#arrow"/></svg></a></div>
+    <div class="view"></div>
+  </dialog>
+  <span class="toast" role="status"></span>
+</body>
+</html>
