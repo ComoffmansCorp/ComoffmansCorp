@@ -155,24 +155,45 @@ function expand(){
 }
 wide.onclick=expand
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&scene.classList.contains('wide'))expand()})
+const projects={
+ goforge:{
+  name:'GoForge', note:'IDE для Go на macOS', title:'Обзор GoForge',
+  src:'goforge/', sandbox:'allow-scripts allow-popups allow-popups-to-escape-sandbox',
+  link:'goforge/', label:'Открыть отдельно'
+ },
+ demo:{
+  name:'Мастерская', note:'Учебный заказ', title:'Демо заказа',
+  src:'demo.html', sandbox:'allow-scripts',
+  link:'https://github.com/ComoffmansCorp/consumer-maintenance-system', label:'Репозиторий'
+ },
+ play:{
+  name:'OREBOUND', note:'Прогресс до выхода из демо', title:'Игра OREBOUND',
+  src:'play.html', sandbox:'allow-scripts allow-downloads',
+  link:'https://comoffmanscorp.github.io/orebound/', label:'Полная версия'
+ }
+}
 function launch(mode){
  if(panel.open)return
- const demo=mode==='demo'
- $('#modalName').textContent=demo?'Мастерская':'OREBOUND'
- $('#note').textContent=demo?'Учебный заказ':'Прогресс до выхода из демо'
- panel.toggleAttribute('data-demo',demo)
+ const project=projects[mode]
+ $('#modalName').textContent=project.name
+ $('#note').textContent=project.note
+ panel.dataset.project=mode
  const origin=$('#origin')
- origin.href=demo?'https://github.com/ComoffmansCorp/consumer-maintenance-system':'https://comoffmanscorp.github.io/orebound/'
- origin.firstChild.nodeValue=demo?'Репозиторий':'Полная версия'
+ origin.href=project.link
+ origin.firstChild.nodeValue=project.label
  const frame=document.createElement('iframe')
- frame.title=demo?'Демо заказа':'Игра OREBOUND'
- frame.setAttribute('sandbox',demo?'allow-scripts':'allow-scripts allow-downloads')
+ frame.title=project.title
+ frame.setAttribute('sandbox',project.sandbox)
  frame.allowFullscreen=true
- frame.src=demo?'demo.html':'play.html'
+ frame.src=project.src
  $('.view').replaceChildren(frame)
  panel.showModal()
 }
-for(const btn of $$('[data-open]')) btn.onclick=()=>launch(btn.dataset.open)
+for(const btn of $$('[data-open]')) btn.onclick=event=>{
+ if(btn.tagName==='A'&&(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return
+ event.preventDefault()
+ launch(btn.dataset.open)
+}
 function closeProject(){
  $('.view').replaceChildren()
  panel.close()

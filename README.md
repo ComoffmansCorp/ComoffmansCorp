@@ -2,20 +2,34 @@
   <a href="https://comoffmanscorp.github.io/ComoffmansCorp/">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="assets/hero-still.webp">
-      <img width="100%" src="assets/hero.webp" alt="Открыть интерактивное портфолио comoffmans · Backend Engineer · Самара, UTC+4">
+      <img width="100%" src="assets/hero.webp" alt="Открыть интерактивное портфолио comoffmans · Go-бэкендер · Самара, UTC+4">
     </picture>
   </a>
 </p>
 
 <p align="center">
-  <strong>E3 / Middle Backend Engineer в Авито</strong>
+  <strong>Go-бэкендер в Авито</strong>
   <br>
-  <a href="https://comoffmanscorp.github.io/ComoffmansCorp/"><strong>Интерактивное портфолио ↗</strong></a> &nbsp;·&nbsp;
+  <a href="https://comoffmanscorp.github.io/ComoffmansCorp/"><strong>Интерактивное портфолио ↗</strong></a>
+  <br>
   <a href="mailto:comoffmans@gmail.com">comoffmans@gmail.com</a>
 </p>
 
 <p align="center">
   <img width="100%" src="assets/stack.svg" alt="Go, PostgreSQL, Redis, Docker, Prometheus, Grafana, TypeScript, Vue, Kotlin, Android">
+</p>
+
+<p align="center">
+  <a href="https://comoffmanscorp.github.io/ComoffmansCorp/goforge/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/goforge-still.webp">
+      <img width="100%" src="assets/goforge.webp" alt="GoForge · IDE для Go на macOS · Открыть интерактивный обзор">
+    </picture>
+  </a>
+  <br>
+  <a href="https://comoffmanscorp.github.io/ComoffmansCorp/goforge/"><strong>Обзор IDE ↗</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/ComoffmansCorp/GoForge">GitHub</a> &nbsp;·&nbsp;
+  <a href="https://github.com/ComoffmansCorp/GoForge/releases">Релизы</a>
 </p>
 
 <p align="center">

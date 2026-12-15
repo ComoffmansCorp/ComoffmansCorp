@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080a10">
-  <title>comoffmans · Backend Engineer</title>
-  <meta name="description" content="Личные проекты comoffmans. Пройти интерактивное демо Мастерской и запустить OREBOUND.">
+  <title>comoffmans · Go-бэкендер</title>
+  <meta name="description" content="Личные проекты comoffmans. Посмотрите, как устроена GoForge, оформите заказ в «Мастерской» и соберите фабрику в OREBOUND.">
   <link rel="icon" href="media/star.svg" type="image/svg+xml">
   <link rel="preload" href="lib/unbounded.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="style.css">
@@ -39,7 +39,7 @@
       <div class="intro">
         <p class="role"><span></span>Backend Engineer</p>
         <h1>comoffmans<span>.</span></h1>
-        <p class="bio">E3 / Middle Backend Engineer в Авито</p>
+        <p class="bio">Go-бэкендер в Авито</p>
         <div class="actions">
           <a class="pill" href="#projects">Мои проекты<svg><use href="#down"/></svg></a>
           <button type="button" class="email" aria-label="Скопировать почту comoffmans@gmail.com"><svg><use href="#copy"/></svg><span>comoffmans@gmail.com</span></button>
@@ -79,6 +79,21 @@
     <section id="projects" class="container">
       <h2>Личные проекты<span>.</span></h2>
       <div class="cards">
+        <article class="card forge" id="goforge">
+          <div class="forge-copy">
+            <h3><img src="goforge/goforge.svg" alt="" width="58" height="58">GoForge</h3>
+            <p class="forge-subtitle">IDE для Go на macOS</p>
+            <p class="forge-description">Дважды нажмите Shift, чтобы найти функцию. В Live Changes видны правки сразу в нескольких модулях.</p>
+            <div class="forge-links">
+              <a class="pill" data-open="goforge" href="goforge/" aria-haspopup="dialog">Обзор IDE<svg><use href="#arrow"/></svg></a>
+              <a class="forge-link" href="https://github.com/ComoffmansCorp/GoForge" target="_blank" rel="noopener"><svg><use href="#git"/></svg>GitHub</a>
+              <a class="forge-link" href="https://github.com/ComoffmansCorp/GoForge/releases" target="_blank" rel="noopener">Релизы<svg class="sm"><use href="#arrow"/></svg></a>
+            </div>
+          </div>
+          <a class="forge-preview" href="goforge/" data-open="goforge" aria-haspopup="dialog" aria-label="Открыть интерактивный обзор GoForge">
+            <img src="goforge/live.webp" width="1320" height="840" alt="GoForge показывает изменения кода в трёх сервисах Go">
+          </a>
+        </article>
         <article class="card workshop">
           <button class="visual" data-open="demo" aria-label="Пройти демо заказа Мастерской">
             <img class="desktop" src="media/screen.webp" alt="">

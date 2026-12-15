@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101416">
+<title>GoForge · Обзор IDE для Go</title>
+<meta name="description" content="Обзор GoForge для macOS. Посмотрите, как устроены редактор, поиск, переключение сессий и отслеживание изменений в Go-сервисах.">
+<link rel="icon" href="goforge.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:dark;--a:#91d8d5;--line:#ffffff20;--muted:#a0afb4;--glow:#317b7930}
+*{box-sizing:border-box}
+body{margin:0;color:#f2f6f7;background:#0f1316;font:450 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 75% 47%,var(--glow),transparent 67%);z-index:-1}
+body:after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(#9cc3c827 1px,transparent 1.1px) 0 0/19px 19px;mask-image:radial-gradient(ellipse at 72% 45%,black 4%,transparent 73%)}
+button,a{color:inherit;cursor:pointer;border:none;background:none;text-decoration:none;padding:0;font:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .22s,color .22s,border-color .22s;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1,h2,p{margin:0}
+main{width:min(92%,1580px);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+header,.brand,.links,.head,.foot,.switch,.bar,.themeHead,.themes,.controls{display:flex;align-items:center;gap:14px}
+header{height:82px;justify-content:space-between;border-bottom:1px solid var(--line);flex:none}
+.brand{gap:9px}
+.brand img{width:44px;height:44px}
+.brand b{font-size:23px;font-weight:690;letter-spacing:-.7px}
+#language{font-size:12px;min-height:36px;font-weight:650;letter-spacing:.5px;color:var(--muted)}
+.links{font-size:14px;gap:23px;font-weight:550}
+.links svg{width:15px;height:15px}
+.links a:hover{color:var(--a)}
+.links .release{background:var(--a);color:#0f2022;border-radius:11px;padding:10px 16px;font-weight:650}
+.links .release:hover{background:#c1faf4;color:#071719}
+.stage{display:grid;grid-template-columns:clamp(235px,21vw,322px) minmax(0,1fr);column-gap:clamp(32px,4vw,82px);align-items:center;align-content:center;flex:1;padding:26px 0}
+.intro{align-self:end;margin-bottom:26px}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--a);font-size:13px;font-weight:600;letter-spacing:.3px}
+.eyebrow:before{content:"";width:6px;aspect-ratio:1;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+h1{font-size:clamp(30px,3vw,46px);line-height:1.13;font-weight:700;letter-spacing:-.05em;margin-top:12px}
+h1 .accent{color:var(--a)}
+.views{display:grid;gap:5px}
+.views button{position:relative;padding:14px 15px;justify-content:flex-start;gap:13px;border:1px solid transparent;color:#afbec1;border-radius:12px;text-align:left;white-space:nowrap;font-size:16px;font-weight:540}
+.views button:hover{background:#ffffff09;color:white}
+.views button[aria-pressed=true]{color:var(--a);background:#8ad6cf13;border-color:#95d8da39}
+.views button svg{width:21px;height:21px}
+.views button kbd{font-size:11px;margin-left:auto;border:1px solid var(--line);border-radius:5px;line-height:20px;text-align:center;width:22px;font-family:inherit;font-weight:550}
+.picker{align-self:start;margin-top:28px;border-top:1px solid var(--line);padding-top:23px}
+.themeHead{justify-content:space-between;font-size:14px;color:var(--muted);gap:8px}
+#themeName{color:#e6eded;font-weight:500;white-space:nowrap}
+.themes{gap:10px;margin-top:12px}
+.themes button{width:clamp(40px,3.8vw,56px);height:34px;padding:3px;border:1px solid #ffffff2a;border-radius:9px;overflow:hidden}
+.themes button:hover{border-color:#ffffff73}
+.themes button[aria-pressed=true]{border-color:var(--a)}
+.themes i{height:100%;width:100%;border-radius:5px;background:linear-gradient(124deg,var(--base) 0 44%,var(--hi) 45% 68%,var(--lo) 69%)}
+.preview{grid-row:1/4;grid-column:2;min-width:0;width:min(100%,max(620px,calc((100svh - 226px)*1.5714)));margin:auto}
+.window{box-shadow:0 19px 70px #0005,0 0 0 1px #ffffff30;background:#1d2024;position:relative;display:block;width:100%;overflow:hidden;border-radius:15px;cursor:zoom-in}
+#screen{width:100%;height:auto;display:block;aspect-ratio:11/7}
+.zoomMark{position:absolute;bottom:15px;right:15px;display:grid;place-items:center;gap:5px;border:1px solid #ffffff36;border-radius:10px;box-shadow:0 3px 14px #0004;background:#0c1419e6;color:#edf3f3;width:40px;height:40px}
+.window:hover .zoomMark{background:var(--a);color:#102224}
+.foot{justify-content:space-between;margin-top:22px;min-height:60px}
+.description{display:flex;flex-direction:column;gap:5px}
+.caption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.caption strong{font-size:17px;font-weight:620;letter-spacing:-.35px}
+#shortcut{font-size:13px;letter-spacing:.3px;white-space:nowrap;padding:1px 6px;border-radius:6px;border:1px solid #94ccc72f;color:var(--a);background:#0d1416}
+#details{color:var(--muted);font-size:15px;line-height:1.48}
+.switch{gap:8px}
+.square{width:40px;height:40px;border-radius:11px;background:#ffffff06;border:1px solid var(--line);flex:none}
+.square:hover{background:#ffffff18;color:var(--a)}
+.square svg{width:18px;height:18px}
+#count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;margin-right:8px}
+dialog{position:fixed;inset:0;margin:0;padding:0;border:none;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;background:#0d1013;color:white}
+dialog[open]{display:flex;flex-direction:column}
+body:has(dialog[open]){overflow:hidden}
+.bar{padding:10px 15px;border-bottom:1px solid var(--line);justify-content:space-between;flex:none}
+.bar b{font-size:15px;font-weight:550}
+.controls{gap:8px;font-size:14px}
+#level{font-variant-numeric:tabular-nums;justify-content:center;min-width:50px;height:40px}
+#level:hover{color:var(--a)}
+#close{margin-left:10px}
+#viewport{flex:1;overflow:auto;overscroll-behavior:contain;display:grid;cursor:grab;min-height:0;touch-action:pan-x pan-y pinch-zoom}
+#viewport:active{cursor:grabbing}
+#full{display:block;max-width:none;height:auto;margin:auto;user-select:none;-webkit-user-drag:none}
+[disabled]{opacity:.28;pointer-events:none}
+@media(min-width:901px) and (max-height:730px){header{height:64px}.stage{padding:22px 0}.preview{width:min(100%,max(600px,calc((100svh - 192px)*1.5714)))}.foot{margin-top:14px}.intro{margin-bottom:20px}.views button{padding-block:11px}.picker{padding-top:14px;margin-top:18px}}
+@media(max-width:900px){
+ main{width:min(92%,730px)}
+ header{height:72px}
+ .stage{grid-template-columns:100%;gap:20px;align-content:start;padding:32px 0}
+ .intro{margin:0;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between}
+ h1{margin:0;font-size:30px}
+ .views{grid-template-columns:repeat(4,1fr);gap:5px}
+ .views button{padding:12px 3px;gap:6px;justify-content:center;font-size:14px}
+ .views button svg{width:17px;height:17px}
+ .views button kbd{display:none}
+ .preview{grid-area:3/1;width:100%}
+ .picker{grid-area:4/1;margin:0;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .themes{margin:0}
+ .themes button{width:50px;height:39px}
+ .themeHead{gap:12px}
+ .foot{margin-top:18px;align-items:flex-start}
+ .description{min-height:78px}
+ #count{display:none}
+}
+@media(max-width:580px){
+ header{height:64px;gap:4px}
+ .brand{gap:5px}
+ .brand img{width:34px;height:34px}
+ .brand b{font-size:20px}
+ .links{gap:13px;font-size:13px}
+ .links .release{padding:9px 12px}
+ .links a:not(.release) svg{display:none}
+ .stage{padding:21px 0;gap:18px}
+ .intro{align-items:flex-start;flex-direction:column;gap:7px}
+ h1{font-size:28px;letter-spacing:-1px}
+ .eyebrow{font-size:12px}
+ .views{gap:2px}
+ .views button{font-size:clamp(11px,3vw,14px);padding:9px 0;flex-direction:column}
+ .views button svg{width:20px;height:20px}
+ .window{border-radius:10px}
+ .zoomMark{width:32px;height:32px;right:9px;bottom:9px}
+ .zoomMark svg{width:16px;height:16px}
+ .foot{position:relative;gap:0;display:block}
+ .caption{padding-right:82px;gap:5px 9px;min-height:37px}
+ .caption strong{font-size:16px}
+ #shortcut{font-size:12px}
+ #details{font-size:14px}
+ .description{min-height:74px;gap:8px}
+ .switch{position:absolute;right:0;top:0;gap:6px}
+ .square{height:36px;width:36px;border-radius:10px}
+ .themes{gap:6px}
+ .themes button{width:clamp(37px,10.5vw,47px);height:34px}
+ .themeHead{gap:3px;align-items:start;flex-direction:column;font-size:12px}
+ #themeName{font-size:13px}
+ .bar{padding:9px 10px;gap:6px}
+ .bar b{font-size:13px;line-height:1.15}
+ .controls{gap:4px;font-size:13px}
+ #close{margin-left:3px}
+}
+@media(max-width:365px){
+ .links{gap:10px}
+ .links .release{padding:9px 10px}
+ .links svg{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img src="goforge.svg" width="44" height="44" alt=""><b>GoForge</b></div>
+  <div class="links">
+    <a id="language" lang="en" hreflang="en" href="?lang=en" aria-label="English">EN</a>
+    <a href="https://github.com/ComoffmansCorp/GoForge" target="_blank" rel="noopener noreferrer">GitHub<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    <a class="release" href="https://github.com/ComoffmansCorp/GoForge/releases" target="_blank" rel="noopener noreferrer"><span data-en="Releases">Релизы</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  </div>
+</header>
+<section class="stage">
+  <div class="intro">
+    <p class="eyebrow" data-en="Tour · macOS on Apple silicon">Обзор · macOS на Apple silicon</p>
+    <h1><span data-en="IDE for Go">IDE для Go</span><span class="accent">.</span></h1>
+  </div>
+  <nav class="views" aria-label="Возможности GoForge" data-label-en="GoForge features">
+    <button data-view="editor" aria-pressed="true" aria-keyshortcuts="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span data-en="Editor">Редактор</span><kbd>1</kbd></button>
+    <button data-view="search" aria-pressed="false" aria-keyshortcuts="2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span data-en="Search">Поиск</span><kbd>2</kbd></button>
+    <button data-view="sessions" aria-pressed="false" aria-keyshortcuts="3"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="14" height="14" rx="3"/><path d="M3 8v10a3 3 0 0 0 3 3h10"/></svg><span data-en="Sessions">Сессии</span><kbd>3</kbd></button>
+    <button data-view="live" aria-pressed="false" aria-keyshortcuts="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span data-en="Changes">Изменения</span><kbd>4</kbd></button>
+  </nav>
+  <div class="preview">
+    <button id="zoom" class="window" aria-label="Увеличить снимок интерфейса" data-label-en="Enlarge screenshot" aria-haspopup="dialog">
+      <img id="screen" width="1320" height="840" src="editor.webp" alt="Код сервиса на Go в теме Dark Graphite">
+      <span class="zoomMark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M10.5 7.5v6m-3-3h6"/></svg></span>
+    </button>
+    <div class="foot">
+      <div class="description" aria-live="polite" aria-atomic="true">
+        <div class="caption"><strong id="headline">Редактор Go</strong><span id="shortcut" title="Сочетание клавиш в GoForge">⌘K → ⌘T</span></div>
+        <p id="details">Меняйте тему и сравнивайте подсветку кода.</p>
+      </div>
+      <div class="switch">
+        <span id="count">01 / 04</span>
+        <button id="prev" class="square" aria-label="Предыдущий экран" data-label-en="Previous screen" aria-keyshortcuts="ArrowLeft"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button id="next" class="square" aria-label="Следующий экран" data-label-en="Next screen" aria-keyshortcuts="ArrowRight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="picker">
+    <div class="themeHead"><span data-en="Editor theme">Тема редактора</span><strong id="themeName" aria-live="polite">Dark Graphite</strong></div>
+    <div class="themes" role="group" aria-label="Открыть редактор в выбранной теме" data-label-en="Open the editor with this theme">
+      <button data-theme="editor" aria-label="Dark Graphite" title="Dark Graphite" aria-pressed="true"><i style="--base:#283135;--hi:#80c5c6;--lo:#d9bce2"></i></button>
+      <button data-theme="darcula" aria-label="Darcula" title="Darcula" aria-pressed="false"><i style="--base:#35363a;--hi:#d68f55;--lo:#f5bf69"></i></button>
+      <button data-theme="light" aria-label="Islands Light" title="Islands Light" aria-pressed="false"><i style="--base:#f3f5f8;--hi:#4884d7;--lo:#bea4e5"></i></button>
+      <button data-theme="nord" aria-label="Nord" title="Nord" aria-pressed="false"><i style="--base:#434c5e;--hi:#91b5cc;--lo:#a5be8d"></i></button>
+    </div>
+  </div>
+</section>
+</main>
+<dialog id="viewer" aria-labelledby="enlarged">
+  <div class="bar"><b id="enlarged"></b><div class="controls">
+    <button class="square" id="minus" aria-label="Уменьшить" data-label-en="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+    <button id="level" aria-label="Вписать снимок в экран" data-label-en="Fit to screen"></button>
+    <button class="square" id="plus" aria-label="Увеличить" data-label-en="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="square" id="close" aria-label="Закрыть снимок" data-label-en="Close screenshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+  </div></div>
+  <div id="viewport" tabindex="0" aria-label="Прокрутка увеличенного снимка" data-label-en="Pan the enlarged screenshot"><img id="full" draggable="false" alt=""></div>
+</dialog>
+<script>
+'use strict'
+const $=q=>document.querySelector(q)
+const en=new URLSearchParams(location.search).get('lang')==='en'
+if(en){
+ document.documentElement.lang='en'
+ document.title='GoForge · Go IDE tour'
+ $('meta[name=description]').content='Explore GoForge for macOS. Compare editor themes, preview search results and see how sessions and Live Changes work.'
+ document.querySelectorAll('[data-en]').forEach(node=>node.textContent=node.dataset.en)
+ document.querySelectorAll('[data-label-en]').forEach(node=>node.setAttribute('aria-label',node.dataset.labelEn))
+ $('#shortcut').title='Shortcut in GoForge'
+ const lang=$('#language')
+ lang.lang=lang.hreflang='ru'
+ lang.href='?lang=ru'
+ lang.setAttribute('aria-label','Русский')
+ lang.textContent='RU'
+}
+const shots=[
+ {id:'editor',title:en?'Go editor':'Редактор Go',key:'⌘K → ⌘T',text:en?'Switch themes to compare syntax highlighting.':'Меняйте тему и сравнивайте подсветку кода.',x:.46,y:.37},
+ {id:'search',title:en?'Search':'Поиск',key:'⇧ ⇧',text:en?'Find a file or symbol and preview its code before opening it.':'Найдите файл или символ и посмотрите код до открытия файла.',x:.27,y:.32},
+ {id:'sessions',title:en?'Sessions':'Сессии',key:'⌘⌥S',text:en?'Switch services in the same window while your terminals keep running.':'При смене сервиса в том же окне терминалы продолжают работать.',x:.382,y:.41},
+ {id:'live',title:'Live Changes',key:'⌘⌥L',text:en?'Review changes to seven files across three services.':'Семь изменённых файлов сгруппированы по трём сервисам.',x:.125,y:.32}
+]
+const views=[...document.querySelectorAll('[data-view]')]
+const themes=[...document.querySelectorAll('[data-theme]')]
+const viewer=$('#viewer'), frame=$('#viewport'), full=$('#full'), screenImg=$('#screen')
+let active=0, theme=themes[0], scale=1, pan
+function show(i){
+ active=(i+shots.length)%shots.length
+ const shot=shots[active], file=active===0?theme.dataset.theme:shot.id
+ const url=file+'.webp'
+ if(screenImg.getAttribute('src')!==url){
+  screenImg.src=url
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)screenImg.animate([{opacity:.55},{opacity:1}],{duration:190})
+ }
+ screenImg.alt=en
+  ? (active===0?'Go service code in '+theme.title:shot.title+' in GoForge. '+shot.text)
+  : active===0?'Код сервиса на Go в теме '+theme.title:shot.title+' в GoForge. '+shot.text
+ $('#headline').textContent=shot.title
+ $('#details').textContent=shot.text
+ $('#shortcut').textContent=shot.key
+ $('#count').textContent='0'+(active+1)+' / 04'
+ $('#themeName').textContent=active===0?theme.title:'Dark Graphite'
+ views.forEach((v,n)=>v.setAttribute('aria-pressed',String(n===active)))
+ themes.forEach(v=>v.setAttribute('aria-pressed',String(active===0&&v===theme)))
+}
+show(0)
+views.forEach((v,i)=>v.onclick=()=>show(i))
+themes.forEach(v=>v.onclick=()=>{theme=v;show(0)})
+$('#prev').onclick=()=>show(active-1)
+$('#next').onclick=()=>show(active+1)
+function resize(next,initial=false){
+ const x=initial?shots[active].x:(frame.scrollLeft+frame.clientWidth/2)/Math.max(frame.clientWidth,full.clientWidth)
+ const y=initial?shots[active].y:(frame.scrollTop+frame.clientHeight/2)/Math.max(frame.clientHeight,full.clientHeight)
+ scale=Math.max(.15,Math.min(next,2.5))
+ full.style.width=Math.round(1320*scale)+'px'
+ $('#level').textContent=Math.round(100*scale)+'%'
+ $('#minus').disabled=scale<=.15
+ $('#plus').disabled=scale>=2.5
+ frame.scrollLeft=full.clientWidth*x-frame.clientWidth/2
+ frame.scrollTop=full.clientHeight*y-frame.clientHeight/2
+}
+const fit=()=>Math.min(frame.clientWidth/1320,frame.clientHeight/840)
+$('#zoom').onclick=()=>{
+ full.src=screenImg.src
+ full.alt=screenImg.alt
+ $('#enlarged').textContent=active===0?theme.title:shots[active].title
+ viewer.showModal()
+ $('#close').focus({preventScroll:true})
+ resize(Math.max(1,fit()),true)
+}
+$('#close').onclick=()=>viewer.close()
+$('#plus').onclick=()=>resize(scale*1.25)
+$('#minus').onclick=()=>resize(scale/1.25)
+$('#level').onclick=()=>resize(fit())
+frame.onpointerdown=e=>{
+ if(e.pointerType!=='mouse'||e.button!==0)return
+ frame.setPointerCapture(e.pointerId)
+ pan={x:e.clientX+frame.scrollLeft,y:e.clientY+frame.scrollTop}
+}
+frame.onpointermove=e=>{if(pan){frame.scrollLeft=pan.x-e.clientX;frame.scrollTop=pan.y-e.clientY}}
+frame.onlostpointercapture=()=>{pan=null}
+let lastShift=-Infinity
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey||e.defaultPrevented)return
+ if(viewer.open){
+  if(e.key==='+'||e.key==='=')resize(scale*1.25)
+  if(e.key==='-')resize(scale/1.25)
+  if(e.key==='0')resize(fit())
+  return
+ }
+ if(e.key==='Shift'&&!e.repeat){
+  if(e.timeStamp-lastShift<420){show(1);lastShift=-Infinity}
+  else lastShift=e.timeStamp
+  return
+ }
+ lastShift=-Infinity
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  e.preventDefault()
+  show(active+(e.key==='ArrowRight'?1:-1))
+ }else if(/^[1-4]$/.test(e.key))show(Number(e.key)-1)
+})
+</script>
+</body>
+</html>
